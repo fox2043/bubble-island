@@ -1,0 +1,24 @@
+{
+  "name": "泡泡小岛",
+  "short_name": "泡泡小岛",
+  "description": "十关 3D 水泡冒险，推木箱、躲水花、挑战追兵。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#46d7e6",
+  "theme_color": "#29ccdd",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

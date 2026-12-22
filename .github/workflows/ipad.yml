@@ -1,0 +1,23 @@
+name: Package iPad
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['native/**', '.github/workflows/ipad.yml', 'index.html']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash native/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BubbleIsland-iPad-unsigned
+          path: dist/BubbleIsland-iPad.ipa
+          if-no-files-found: error
+      - run: xcrun simctl list devices available
