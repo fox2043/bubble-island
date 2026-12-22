@@ -64,6 +64,12 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
         browser.evaluateJavaScript("window.dispatchEvent(new Event('blur'))", completionHandler: nil)
     }
 
+    #if targetEnvironment(simulator)
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        probe(webView)
+    }
+    #endif
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         loadGame()
     }

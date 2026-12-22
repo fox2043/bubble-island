@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   package:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -20,4 +20,10 @@ jobs:
           name: BubbleIsland-iPad-unsigned
           path: dist/BubbleIsland-iPad.ipa
           if-no-files-found: error
-      - run: xcrun simctl list devices available
+      - name: Install and launch on an iPad simulator
+        run: bash native/simulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iPad-checks
+          path: results/
