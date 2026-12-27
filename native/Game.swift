@@ -53,6 +53,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
             browser.topAnchor.constraint(equalTo: safe.topAnchor),
             browser.bottomAnchor.constraint(equalTo: safe.bottomAnchor)
         ])
+        #if targetEnvironment(simulator)
+        browser.configuration.userContentController.add(self, name: "probe")
+        #endif
         loadGame()
     }
 

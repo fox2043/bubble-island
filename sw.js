@@ -1,4 +1,4 @@
-const cacheID='bubble-island-1.1.0-r1'
+const cacheID='bubble-island-1.1.0-r2'
 const root=new URL('./',self.location.href)
 const included=['index.html','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
